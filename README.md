@@ -38,7 +38,10 @@ The `cargo-workspace-check-external-types` action installs the pinned Rust night
 Set `all-features: true` when the workspace check must enable every crate
 feature.
 
-The action owns the Rust toolchain version. Update it in
-[`cargo-workspace-check-external-types/action.yml`](cargo-workspace-check-external-types/action.yml) when the
-toolchain must change. Consumers do not need to repeat the version in their
-workflows.
+The action pins the nightly toolchain and checker in
+[`action.yml`](cargo-workspace-check-external-types/action.yml). Consumers do
+not need to set either version. When you update the nightly, check that the
+checker supports the JSON format that rustdoc emits.
+
+The action uses the [x52dev fork](https://github.com/x52dev/cargo-check-external-types)
+until an upstream release includes [support for rustdoc JSON 61](https://github.com/awslabs/cargo-check-external-types/pull/252).

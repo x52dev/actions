@@ -18,12 +18,14 @@ runs:
     - name: Install Rust nightly
       uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1.17.0
       with:
-        toolchain: nightly-2026-03-20
+        toolchain: nightly-2026-12-24
 
     - name: Install cargo-check-external-types
       uses: taiki-e/cache-cargo-install-action@417450f3c33ee20393705369577571770643d4c7 # v3.0.7
       with:
         tool: cargo-check-external-types
+        git: https://github.com/x52dev/cargo-check-external-types
+        rev: 23634c25540a8120ded9e0c7e03cdf7409db48e3
 
     - name: Check external types
       shell: bash
